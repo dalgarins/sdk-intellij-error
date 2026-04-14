@@ -7,8 +7,7 @@ fun environment(key: String) = providers.environmentVariable(key)
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "2.3.20"
-    id("org.jetbrains.intellij.platform") version "2.13.1"
-    id("org.jetbrains.intellij.platform.grammarkit") version "2.13.1"
+    id("org.jetbrains.intellij.platform") version "2.14.0"
 }
 
 group = properties("pluginGroup").get()
@@ -30,6 +29,7 @@ repositories {
 }
 
 dependencies {
+    implementation(project(":poc"))
     testImplementation("junit:junit:4.13.2")
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
